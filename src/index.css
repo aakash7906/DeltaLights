@@ -195,3 +195,17 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes splash-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-splash-progress {
+  transform-origin: left;
+  animation: splash-progress 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
