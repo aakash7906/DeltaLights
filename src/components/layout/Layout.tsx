@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { DesktopDeviceFrame } from '@/components/layout/DesktopDeviceFrame'
 import { Header } from '@/components/layout/Header'
 import { MobileTabBar } from '@/components/layout/MobileTabBar'
@@ -9,10 +9,9 @@ import { OnboardingScreen } from '@/components/OnboardingScreen'
 
 type IntroStage = 'splash' | 'onboarding' | 'done'
 
-const INTRO_STORAGE_KEY = 'deltalights_intro_done'
-
 export function Layout() {
   const { pathname, search } = useLocation()
+  const navigate = useNavigate()
   const hideTabBar = pathname.startsWith('/product/')
 
   const [introStage, setIntroStage] = useState<IntroStage>(() => {
@@ -20,7 +19,7 @@ export function Layout() {
     // Avoid running intro on the outer desktop wrapper page; only inside iframe or real mobile
     const isDesktopOuter = window.self === window.top && window.innerWidth >= 768
     if (isDesktopOuter) return 'done'
-    return sessionStorage.getItem(INTRO_STORAGE_KEY) === '1' ? 'done' : 'splash'
+    return 'splash'
   })
 
   const finishSplash = useCallback(() => {
@@ -28,13 +27,9 @@ export function Layout() {
   }, [])
 
   const finishOnboarding = useCallback(() => {
-    try {
-      sessionStorage.setItem(INTRO_STORAGE_KEY, '1')
-    } catch {
-      // ignore storage errors
-    }
+    navigate('/', { replace: true })
     setIntroStage('done')
-  }, [])
+  }, [navigate])
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })

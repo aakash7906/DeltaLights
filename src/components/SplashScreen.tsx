@@ -35,8 +35,8 @@ export function SplashScreen({ onFinish }: SplashScreenProps) {
         />
       </picture>
 
-      {/* Dark scrim for crisp brand readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-hero-overlay/75 via-hero-overlay/45 to-hero-overlay" />
+      {/* Lightened scrim so background photo & halos pop clearly */}
+      <div className="absolute inset-0 bg-gradient-to-b from-hero-overlay/35 via-hero-overlay/20 to-hero-overlay/55" />
 
       {/* Center Brand Identity */}
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
