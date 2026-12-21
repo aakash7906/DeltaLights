@@ -1,5 +1,7 @@
 import * as React from 'react'
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Clock, Wrench } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronDown, Clock, Sparkles, Wrench } from 'lucide-react'
+import { useOperations } from '@/context/OperationsContext'
 import { Button } from '@/components/ui/button'
 import { Card, Input, Textarea } from '@/components/ui/primitives'
 import {
@@ -41,6 +43,7 @@ const SERVICES = [
 const TIMES = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM']
 
 export function ConsultationPage() {
+  const { addTicket } = useOperations()
   const [step, setStep] = React.useState<1 | 2 | 3 | 4>(1)
   const [serviceId, setServiceId] = React.useState(SERVICES[0].id)
   const [vehicleYear, setVehicleYear] = React.useState('')
@@ -62,7 +65,18 @@ export function ConsultationPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
-    setRefId(`FIT-${Math.floor(10000 + Math.random() * 90000)}`)
+    const generatedId = `FIT-${Math.floor(10000 + Math.random() * 90000)}`
+    const vehicle = [vehicleYear, vehicleMake, vehicleModel].filter(Boolean).join(' ')
+    addTicket({
+      id: generatedId,
+      source: 'Consultation',
+      name,
+      email,
+      serviceType: selectedService.title,
+      vehicle: vehicle || undefined,
+      message: notes || `${selectedService.title} requested${date ? ` for ${date} at ${time} PST` : ''}.`,
+    })
+    setRefId(generatedId)
     setStep(4)
   }
 
@@ -285,18 +299,26 @@ export function ConsultationPage() {
               Reference <span className="font-semibold text-foreground">{refId}</span> for{' '}
               {selectedService.title} on {date} at {time} PST.
             </p>
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-accent" />
+              Auto-triaged in AI Operations Hub
+            </p>
             <p className="mt-2 text-xs text-muted-foreground">
               Simulated frontend booking — no real appointment was submitted.
             </p>
-            <Button
-              className="mt-6"
-              onClick={() => {
-                setStep(1)
-                setNotes('')
-              }}
-            >
-              Book Another Session
-            </Button>
+            <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+              <Link to="/operations">
+                <Button variant="outline">View in AI Ops Hub</Button>
+              </Link>
+              <Button
+                onClick={() => {
+                  setStep(1)
+                  setNotes('')
+                }}
+              >
+                Book Another Session
+              </Button>
+            </div>
           </div>
         )}
       </Card>

@@ -9,11 +9,14 @@ import {
   Pencil,
   Phone,
   ShoppingBag,
+  Sparkles,
   User,
   X,
 } from 'lucide-react'
 import { BRAND } from '@/data/brand'
 import { useCart } from '@/context/CartContext'
+import { useOperations } from '@/context/OperationsContext'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, Input } from '@/components/ui/primitives'
 
@@ -33,6 +36,7 @@ const INITIAL_PROFILE: ProfileData = {
 
 export function ProfilePage() {
   const { totalCount, openCart } = useCart()
+  const { newCount, openAssistant } = useOperations()
   const [profile, setProfile] = React.useState<ProfileData>(INITIAL_PROFILE)
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState<ProfileData>(INITIAL_PROFILE)
@@ -117,6 +121,46 @@ export function ProfilePage() {
           <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
         </button>
 
+
+        <Link
+          to="/operations"
+          className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-surface-subtle"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
+            <Sparkles className="h-5 w-5 text-accent" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-semibold text-foreground">AI Operations Hub</p>
+              {newCount > 0 && (
+                <Badge variant="accent" className="px-2 py-0 text-[10px]">
+                  {newCount} new
+                </Badge>
+              )}
+            </div>
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+              Auto-triaged leads, fleet RFQs & AI reply drafts
+            </p>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => openAssistant()}
+          className="flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-subtle"
+        >
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
+            <Sparkles className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-foreground">Delta AI Assistant</p>
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+              Instant fitment matching & fleet estimates
+            </p>
+          </div>
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+        </button>
 
         <Link
           to="/about"

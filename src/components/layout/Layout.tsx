@@ -4,6 +4,7 @@ import { DesktopDeviceFrame } from '@/components/layout/DesktopDeviceFrame'
 import { Header } from '@/components/layout/Header'
 import { MobileTabBar } from '@/components/layout/MobileTabBar'
 import { CartDrawer } from '@/components/layout/CartDrawer'
+import { AIAssistantDrawer } from '@/components/layout/AIAssistantDrawer'
 import { SplashScreen } from '@/components/SplashScreen'
 import { OnboardingScreen } from '@/components/OnboardingScreen'
 
@@ -44,6 +45,7 @@ export function Layout() {
         </main>
         {!hideTabBar && <MobileTabBar />}
         <CartDrawer />
+        <AIAssistantDrawer />
 
         {introStage === 'splash' && <SplashScreen onFinish={finishSplash} />}
         {introStage === 'onboarding' && (

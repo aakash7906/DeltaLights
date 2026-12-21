@@ -1,12 +1,15 @@
 import * as React from 'react'
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { CheckCircle2, Clock, Mail, MapPin, Phone, Sparkles } from 'lucide-react'
 import { BRAND } from '@/data/brand'
 import { DEALERS } from '@/data/catalog'
+import { useOperations } from '@/context/OperationsContext'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, Input, Textarea } from '@/components/ui/primitives'
 
 export function ContactPage() {
+  const { addTicket } = useOperations()
   const [name, setName] = React.useState('')
   const [email, setEmail] = React.useState('')
   const [subject, setSubject] = React.useState('')
@@ -15,6 +18,13 @@ export function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    addTicket({
+      source: 'Contact',
+      name,
+      email,
+      subject: subject || 'General Inquiry',
+      message,
+    })
     setSubmitted(true)
   }
 
@@ -37,21 +47,29 @@ export function ContactPage() {
               </div>
               <h2 className="mt-4 text-lg font-semibold">Message Received</h2>
               <p className="mt-1 max-w-sm text-sm text-muted-foreground">
-                Thanks, {name}. Our team typically responds within one business day. (Simulated prototype submission.)
+                Thanks, {name || 'there'}. Our team typically responds within one business day. (Simulated prototype submission.)
               </p>
-              <Button
-                variant="outline"
-                className="mt-5"
-                onClick={() => {
-                  setSubmitted(false)
-                  setName('')
-                  setEmail('')
-                  setSubject('')
-                  setMessage('')
-                }}
-              >
-                Send Another Message
-              </Button>
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-foreground">
+                <Sparkles className="h-3.5 w-3.5 text-accent" />
+                Auto-routed in AI Operations Hub
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+                <Link to="/operations">
+                  <Button variant="outline">View in AI Ops Hub</Button>
+                </Link>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setSubmitted(false)
+                    setName('')
+                    setEmail('')
+                    setSubject('')
+                    setMessage('')
+                  }}
+                >
+                  Send Another Message
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
